@@ -26,7 +26,7 @@ The AI/Azure layer is the brain. Voice, chat and display surfaces are interchang
 - IKEA lighting via DIRIGERA (integration path to be determined)
 - Alexa as a voice interface
 
-## Planned HomeOps API
+## HomeOps API
 
 ```
 GET  /rooms
@@ -36,7 +36,10 @@ GET  /heating
 POST /heating/{device}/target
 GET  /lights
 POST /lights/{device}/state
+GET  /audit
 ```
+
+Routes call a `DeviceProvider` interface, never a vendor SDK directly. Write endpoints require an `X-HomeOps-Actor` header and record an audit entry (see [governance.md](governance.md)).
 
 Example response:
 
